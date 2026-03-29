@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory</title>
+</head>
+<body>
+    <h1>Inventory Management</h1>
+    <a href="/add">Add Product</a>
+    <table border="1">
+        <tr>
+            <th>ID</th><th>Name</th><th>Qty</th><th>Price</th><th>Actions</th>
+        </tr>
+        {% for p in products %}
+        <tr>
+            <td>{{p[0]}}</td>
+            <td>{{p[1]}}</td>
+            <td>{{p[2]}}</td>
+            <td>{{p[3]}}</td>
+            <td>
+                <a href="/edit/{{p[0]}}">Edit</a>
+                <a href="/delete/{{p[0]}}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
